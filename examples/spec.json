@@ -1,0 +1,6 @@
+[
+  {"op": "load", "value": 184, "dest": 358},
+  {"op": "read", "base": 215, "dest": 727, "offset": 767},
+  {"op": "store", "dest": 407, "source": 405},
+  {"op": "asr", "offset": 94, "dest": 9, "left": 388, "right": 381}
+]
