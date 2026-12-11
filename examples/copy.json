@@ -1,0 +1,12 @@
+[
+  {"op": "load", "value": 21, "dest": 1024},
+  {"op": "load", "value": 34, "dest": 1025},
+  {"op": "load", "value": 55, "dest": 1026},
+  {"op": "load", "value": 1024, "dest": 1030},
+  {"op": "read", "base": 1030, "dest": 1031, "offset": 0},
+  {"op": "store", "dest": 1100, "source": 1031},
+  {"op": "read", "base": 1030, "dest": 1031, "offset": 1},
+  {"op": "store", "dest": 1101, "source": 1031},
+  {"op": "read", "base": 1030, "dest": 1031, "offset": 2},
+  {"op": "store", "dest": 1102, "source": 1031}
+]
