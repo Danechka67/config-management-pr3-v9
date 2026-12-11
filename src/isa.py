@@ -43,4 +43,5 @@ class Instruction:
 
 def fits(value, width):
     """Проверить, помещается ли целое без знака в поле указанной ширины."""
-    return type(value) is int and ZERO <= value < (1 << width)
+    exclusive_limit = 1 << width
+    return type(value) is int and ZERO <= value < exclusive_limit
