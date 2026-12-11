@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from src.assembler import parse_program
+from src.machine_code import encode
 
 ERROR = 1
 SUCCESS = 0
@@ -17,20 +18,21 @@ def parser():
     asm = commands.add_parser("assemble", help="ассемблировать программу")
     asm.add_argument("source", type=Path, help="входной JSON")
     asm.add_argument("output", type=Path, help="выходной бинарный файл")
-    asm.add_argument("--test", action="store_true", help="показать поля")
+    asm.add_argument("--test", action="store_true", help="показать байты")
     asm.set_defaults(handler=assemble)
     return root
 
 
 def assemble(options):
-    """Разобрать JSON и в тестовом режиме напечатать поля."""
+    """Записать машинный код и показать размер и тестовые байты."""
     program = parse_program(options.source.read_text(encoding="utf-8"))
+    chunks = [encode(instruction) for instruction in program]
+    code = b"".join(chunks)
+    options.output.write_bytes(code)
+    print(f"Размер двоичного файла: {len(code)} байт")
     if options.test:
-        for instruction in program:
-            print(", ".join(f"{key}={value}"
-                            for key, value in instruction.fields().items()))
-    else:
-        print(f"Разобрано команд: {len(program)}")
+        for chunk in chunks:
+            print(", ".join(f"0x{byte:02X}" for byte in chunk))
 
 
 def main(argv=None):
