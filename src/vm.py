@@ -21,6 +21,7 @@ class Machine:
             FORMATS["load"].code: self.write,
             FORMATS["read"].code: self.read_offset,
             FORMATS["store"].code: self.copy,
+            FORMATS["asr"].code: self.shift_right,
         }
 
     def run(self):
@@ -55,3 +56,11 @@ class Machine:
     def copy(self, dest, source):
         """Выполнить mem[dest] = mem[source]."""
         self.write(self.read(source), dest)
+
+    def shift_right(self, offset, dest, left, right):
+        """Арифметически сдвинуть первый операнд и записать результат."""
+        value = self.read(self.read(left))
+        count = self.read(self.read(right) + offset)
+        if count < ZERO:
+            raise ValueError(f"отрицательный сдвиг: {count}")
+        self.write(value >> count, dest)

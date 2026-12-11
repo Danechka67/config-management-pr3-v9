@@ -70,3 +70,18 @@ python3 -m src assemble --help
 - `load` записывает `mem[dest] = value`.
 - `read` копирует `mem[dest] = mem[mem[base] + offset]`.
 - `store` копирует `mem[dest] = mem[source]`.
+
+## Этап 4. Арифметический сдвиг
+
+`asr` читает значение `mem[mem[left]]` и число позиций
+`mem[mem[right] + offset]`. Записывает результат в `mem[dest]`.
+Сдвиг сохраняет знак. Отрицательное число позиций вызывает ошибку.
+Константы `load` беззнаковые, поэтому знаковый случай проверяется в
+модульном тесте с предварительно заполненной памятью.
+
+```sh
+./run.sh assemble examples/shift.json shift.bin
+./run.sh interpret shift.bin shift.csv --range 1100:1100
+```
+
+В ячейке 1100 получается 11 (93 сдвигается на 3 бита вправо).

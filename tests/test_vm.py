@@ -52,3 +52,26 @@ class MachineTests(unittest.TestCase):
         vm.write(131071, 100)
         with self.assertRaisesRegex(ValueError, "вне памяти"):
             vm.run()
+
+    def test_shift_program(self):
+        """ASR читает оба косвенных операнда, включая смещение."""
+        vm = machine_for((EXAMPLES / "shift.json").read_text(encoding="utf-8"))
+        vm.run()
+        self.assertEqual(vm.read(1100), 11)
+
+    def test_signed_shift_and_invalid_count(self):
+        """Сдвиг сохраняет знак и отклоняет отрицательный счётчик."""
+        source = '[{"op":"asr","offset":1,"dest":1100,"left":100,"right":101}]'
+        for count, expected in ((0, -93), (3, -12), (100, -1), (-1, None)):
+            with self.subTest(count=count):
+                vm = machine_for(source)
+                vm.write(1024, 100)
+                vm.write(1032, 101)
+                vm.write(-93, 1024)
+                vm.write(count, 1033)
+                if expected is None:
+                    with self.assertRaisesRegex(ValueError, "сдвиг"):
+                        vm.run()
+                else:
+                    vm.run()
+                    self.assertEqual(vm.read(1100), expected)
